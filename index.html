@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Dia dos Namorados! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Configurações Gerais */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Rolagem suave em todo o site */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Seleção de texto customizada em Roxo Neon */
+    ::-webkit-selection { background: #9d4ede; color: white; }
+    ::selection { background: #9d4ede; color: white; }
+
+    /* Fundo Dark Geral */
+    body {
+      background-color: #121214;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Container "Folha Dark" com as 4 linhas retas em Roxo Neon */
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #1a1a1e; 
+      box-shadow: 0 0 40px rgba(157, 78, 221, 0.2);
+      border: 6px solid #9d4ede; 
+      position: relative;
+    }
+
+    /* Hero Section - Dark Gradient com Toque Roxo */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #20122d 0%, #121214 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 60px 20px;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-family: 'UnifrakturMaguntia', serif; 
+      font-size: 4rem; 
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      color: #b57bed; 
+      text-shadow: 0 0 15px rgba(157, 78, 221, 0.7); 
+      animation: pulse 2s infinite;
+      z-index: 2;
+    }
+
+    /* Foto de Destaque da Maria Luiza */
+    .featured-photo {
+      width: 100%;
+      max-width: 450px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid #9d4ede;
+      box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
+      margin-bottom: 30px;
+      filter: brightness(0.85) contrast(1.1);
+      z-index: 2;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .featured-photo:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 35px rgba(157, 78, 221, 0.8);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: #e0aaff; 
+      z-index: 2;
+    }
+
+    /* Corações Caindo Neon Roxo */
+    .heart-fall {
+      position: absolute;
+      top: -10%;
+      color: rgba(181, 123, 237, 0.6);
+      text-shadow: 0 0 8px rgba(157, 78, 221, 0.4);
+      font-size: 1.5rem;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Estilo dos Fantasminhas Explosivos */
+    .ghost-burst {
+      position: absolute; 
+      font-size: 2.2rem;
+      pointer-events: none;
+      z-index: 10000;
+      animation: ghostFly 1.2s ease-out forwards;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes ghostFly {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.6); opacity: 0; }
+    }
+
+    /* Galeria / Momentos */
+    .gallery-section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery-section h2 {
+      font-family: 'UnifrakturMaguntia', serif; 
+      font-size: 3rem;
+      letter-spacing: 1px;
+      text-align: center;
+      color: #b57bed;
+      text-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: #232329;
+      border: 1px solid #373742;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #9d4ede;
+      box-shadow: 0 10px 20px rgba(157, 78, 221, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      filter: brightness(0.85);
+    }
+
+    .card-content {
+      padding: 20px 15px; 
+      text-align: center;
+    }
+
+    .card-content h3 {
+      font-family: 'UnifrakturMaguntia', serif; 
+      font-size: 1.8rem;
+      color: #c77dff;
+    }
+
+    /* ESTRUTURA DO MODAL COM efeito de desfoque de fundo */
+    .photo-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 10, 12, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-content {
+      background-color: #1a1a1e;
+      border: 2px solid #9d4ede;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 0 30px rgba(157, 78, 221, 0.4);
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-bottom: 2px solid #373742;
+    }
+
+    .modal-text-container {
+      padding: 25px;
+    }
+
+    .modal-title {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: 2.2rem;
+      color: #b57bed;
+      margin-bottom: 12px;
+    }
+
+    .modal-description {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: #b57bed;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      color: white;
+    }
+
+    /* Seção da Carta - Sistema de Virada 3D */
+    .letter-section {
+      background-color: #17101f; 
+      padding: 80px 20px;
+      text-align: center;
+      perspective: 1500px;
+    }
+
+    /* Container Dinâmico que executa a animação de virar */
+    .flip-container {
+      width: 100%;
+      max-width: 750px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      min-height: 200px;
+    }
+
+    /* Classe ativada para virar a página para trás */
+    .flip-container.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .pane-front, .pane-back {
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 15px;
+    }
+
+    .pane-front {
+      position: relative;
+      z-index: 2;
+      transform: rotateY(0deg);
+    }
+
+    .pane-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      transform: rotateY(180deg);
+      background: #1e1e24;
+      border: 2px solid #9d4ede;
+      padding: 20px;
+      box-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+    }
+
+    .btn-open {
+      background-color: #9d4ede;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 20px rgba(157, 78, 221, 0.4);
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn-open:hover {
+      background-color: #7b2cbf;
+      transform: scale(1.05);
+      box-shadow: 0 4px 25px rgba(157, 78, 221, 0.6);
+    }
+
+    /* ESTILOS DO MINI JOGO */
+    .game-title {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: 2rem;
+      color: #b57bed;
+      margin-bottom: 10px;
+    }
+    
+    .game-instructions {
+      font-size: 0.95rem;
+      color: #b1b1be;
+      margin-bottom: 15px;
+    }
+
+    .game-canvas-area {
+      width: 100%;
+      height: 350px;
+      background-color: #121214;
+      border: 2px dashed #4d2b75;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .game-score-board {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #e0aaff;
+      background: rgba(0,0,0,0.6);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #9d4ede;
+      z-index: 5;
+    }
+
+    .energy-display {
+      color: #ff4d4d;
+    }
+
+    /* Cesta limpa, sem texto interno */
+    .game-basket {
+      width: 80px;
+      height: 30px;
+      background: linear-gradient(to top, #7b2cbf, #9d4ede);
+      border: 2px solid #e0aaff;
+      border-radius: 0 0 15px 15px;
+      position: absolute;
+      bottom: 10px;
+      left: calc(50% - 40px);
+      box-shadow: 0 0 10px #9d4ede;
+    }
+
+    .falling-game-element {
+      position: absolute;
+      font-size: 1.6rem;
+      user-select: none;
+    }
+
+    /* Telas de Overlay de Vitória e Derrota */
+    .game-overlay-screen {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    #victoryScreen {
+      background: rgba(20, 12, 29, 0.95);
+    }
+
+    #defeatScreen {
+      background: rgba(15, 10, 15, 0.95);
+    }
+
+    .game-overlay-text {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: 2.2rem;
+      color: #b57bed;
+      text-shadow: 0 0 15px rgba(157, 78, 221, 0.8);
+      margin-bottom: 20px;
+    }
+
+    #defeatScreen .game-overlay-text {
+      color: #bf2c2c;
+      text-shadow: 0 0 15px rgba(191, 44, 44, 0.8);
+    }
+
+    .btn-restart {
+      background-color: #373742;
+      color: #e2e8f0;
+      border: 2px solid #bf2c2c;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-restart:hover {
+      background-color: #bf2c2c;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Conteúdo da Carta Real - Configurado para Transição Suave */
+    .letter-content {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      pointer-events: none;
+      max-width: 700px;
+      margin: 40px auto 0 auto;
+      background: #232329;
+      color: #e2e8f0;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(157, 78, 221, 0.4);
+      text-align: left;
+      line-height: 1.8;
+      border-left: 5px solid #9d4ede;
+      transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1), transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Classe de Materialização ativada via JS */
+    .letter-content.fade-in-gothic {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Animação de Tremer */
+    .shake-effect {
+      animation: shake 0.1s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(2px, 1px) rotate(0deg); }
+      100% { transform: translate(-1px, -2px) rotate(-1deg); }
+    }
+
+    /* Player de Música Flutuante */
+    .music-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 9999;
+    }
+
+    .music-trigger {
+      background-color: #9d4ede;
+      color: white;
+      font-size: 1.8rem;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.5);
+      border: 2px solid #121214;
+      transition: transform 0.3s;
+    }
+
+    .music-trigger:hover {
+      transform: scale(1.1);
+    }
+
+    .music-folder {
+      display: none;
+      background: #1a1a1e;
+      border: 2px solid #9d4ede;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease-in-out;
+      width: 240px;
+      text-align: center;
+    }
+
+    .track-name {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #c77dff;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-music {
+      background-color: #373742;
+      color: #c77dff;
+      border: 1px solid #9d4ede;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.8rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-music:hover {
+      background-color: #9d4ede;
+      color: white;
+    }
+
+    /* Volume */
+    .volume-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .volume-icon {
+      font-size: 0.85rem;
+      color: #9d4ede;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      width: 100px;
+      height: 5px;
+      border-radius: 5px;
+      background: #373742;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #9d4ede;
+      box-shadow: 0 0 8px #9d4ede;
+      cursor: pointer;
+    }
+
+    .volume-percentage {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #9d4ede;
+      min-width: 35px;
+      text-align: right;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #161619;
+      color: #626272;
+      font-size: 0.9rem;
+    }
+
+    /* Animações */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); text-shadow: 0 0 20px rgba(157, 78, 221, 0.9); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="bgMusic" src="musica.mp3" loop></audio>
+
+  <div class="music-container">
+    <div class="music-folder" id="musicFolder">
+      <div class="track-name">🎵 A Nossa Música de Amor</div>
+      <div class="music-controls">
+        <button class="btn-music" onclick="playMusic()">Iniciar ▶</button>
+        <button class="btn-music" onclick="pauseMusic()">Pausar ⏸</button>
+      </div>
+      <div class="volume-container">
+        <span class="volume-icon">🔈</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="1" oninput="changeVolume(this.value)">
+        <span class="volume-percentage" id="volumePercent">100%</span>
+      </div>
+    </div>
+    <div class="music-trigger" onclick="toggleMusicFolder()">❤️</div>
+  </div>
+
+  <div class="photo-modal" id="photoModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <span class="modal-close" onclick="document.getElementById('photoModal').style.display='none'">&times;</span>
+      <img src="" id="modalImg" class="modal-img" alt="Foto Expandida">
+      <div class="modal-text-container">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalDescription" class="modal-description"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <section class="hero" id="hero">
+      <h1>Feliz Dia dos Namorados, Maria Luiza! ❤️</h1>
+      <img src="NOME_DO_ARQUIVO_DA_FOTO.jpg" class="featured-photo" alt="Maria Luiza">
+      <p>Hoje é o dia de celebrar o que eu mais amo no mundo: o nosso amor e todos os momentos que passamos juntos.</p>
+    </section>
+
+    <section class="gallery-section">
+      <h2>Nossos Melhores Momentos</h2>
+      <div class="grid">
+        
+        <div class="card" onclick="openModal('link_da_foto1.jpg', 'quando nos vimos❤️', 'Lembro como se fosse ontem: a gente se viu pela primeira vez e foi lindo. Você ficou nervosa e pegou nas minhas mãos, sem dizer uma palavra... Mas, para mim, você disse mil palavras com cada toque que me deu.')">
+          <img src="link_da_foto1.jpg" alt="Nosso começo">
+          <div class="card-content">
+            <h3>quando nos vimos❤️</h3>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openModal('link_da_foto2.jpg', 'Meu Dia Favorito❤️', 'Esse dia foi a primeira vez que me senti em uma família de verdade, onde senti que ali era o meu lugar. Dançar com você tornou este o dia mais especial de todos para mim; ver você daquele jeito... Você estava absolutamente linda.')">
+          <img src="link_da_foto2.jpg" alt="Momento engraçado">
+          <div class="card-content">
+            <h3>Meu Dia Favorito❤️</h3>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openModal('link_da_foto3.jpg', 'O Nosso Presente❤️', 'Nesse dia foi quando te dei o presente mais lindo. Um dia em que fiquei com medo ao mesmo tempo em que foi incrivelmente especial. Mas saiba que nada do que aconteceu mudou a importância daquele dia para mim. Obrigado por me proporcionar momentos tão especiais.')">
+          <img src="link_da_foto3.jpg" alt="Foto recente">
+          <div class="card-content">
+            <h3>O Nosso Presente❤️</h3>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="letter-section" id="letterSection">
+      
+      <div class="flip-container" id="flipContainer">
+        
+        <div class="pane-front">
+          <button class="btn-open" id="btnOpenLetter" onclick="startTransition(event)">
+            Desbloqueie os sussurros do meu coração...
+          </button>
+        </div>
+        
+        <div class="pane-back">
+          <h3 class="game-title">Colete o Nosso Amor 💜</h3>
+          <p class="game-instructions">Atenção total: Espinhos perigosos podem aparecer colados aos corações!</p>
+          
+          <div class="game-canvas-area" id="gameArea">
+            <div class="game-score-board">
+              <div>Corações: <span id="scoreCounter">0</span> / 30</div>
+              <div class="energy-display">Energia: <span id="energyCounter">5</span></div>
+            </div>
+            <div class="game-basket" id="gameBasket"></div>
+            
+            <div class="game-overlay-screen" id="victoryScreen">
+              <div class="game-overlay-text">O ritual foi concluído. Os sussurros foram revelados... ❤️</div>
+            </div>
+
+            <div class="game-overlay-screen" id="defeatScreen">
+              <div class="game-overlay-text">O ritual falhou... Os espinhos consumiram a energia.</div>
+              <button class="btn-restart" onclick="restartLoveGame()">Tentar completar o ritual novamente</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="letter-content" id="loveLetter">
+        <p>Querida Maria Luiza,</p><br>
+        <p>Escrevo isso para deixar registrado o quanto você é importante para mim. Desde que você entrou na minha vida, tudo ganhou mais cor, mais graça e mais sentido.</p><br>
+        <p>Amor, eu sei que esses dias nós estamos passando por fases difíceis e tudo mais... Sei o quanto você sente muita saudade de mim, e quero que saiba que eu também sinto exatamente a mesma falta de você, todos os dias.</p><br>
+        <p>Mas eu estou aqui. Nunca, em momento algum, se sinta sozinha, pois o nosso amor é muito maior e mais forte do que toda essa distância que existe entre nós. Nenhum quilômetro é capaz de enfraquecer o que construímos.</p><br>
+        <p>Obrigado por ser minha parceira, minha melhor amiga e o meu porto seguro. Eu te amo demais, minha princesa linda. Espero do fundo do meu coração que você tenha um ótimo dia e que eu consiga, hoje e sempre, tornar os seus dias cada vez mais especiais.</p><br>
+        <p>Feliz Dia dos Namorados. Eu te amo daqui até a Lua.</p><br>
+        <p>Com todo o meu amor,<br><strong>José Weber</strong></p>
+      </div>
+    </section>
+
+    <footer>
+      Feito com ❤️ por José Weber | 2026
+    </footer>
+
+  </div>
+
+  <script>
+    var music = document.getElementById("bgMusic");
+    var clickCount = 0;
+    
+    // Variáveis do Jogo
+    var score = 0;
+    var energy = 5;
+    var gameActive = false;
+    var gameInterval;
+    var elementSpawnInterval;
+    var targetScore = 30; 
+    var baseSpeed = 3.5;  
+    
+    // Armazena a última posição de spawn para aplicar mecânica de proximidade
+    var lastSpawnX = 150; 
+
+    function toggleMusicFolder() {
+      var folder = document.getElementById("musicFolder");
+      folder.style.display = (folder.style.display === "block") ? "none" : "block";
+    }
+
+    function playMusic() {
+      music.play().catch(function(error) {
+        console.log("Interação necessária.");
+      });
+    }
+
+    function pauseMusic() {
+      music.pause();
+    }
+
+    function changeVolume(amount) {
+      music.volume = amount;
+      var percent = Math.round(amount * 100);
+      document.getElementById("volumePercent").innerText = percent + "%";
+    }
+
+    /* FUNÇÕES DO MODAL (ABRIR E FECHAR) */
+    function openModal(imgSrc, title, description) {
+      document.getElementById("modalImg").src = imgSrc;
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalDescription").innerText = description;
+      document.getElementById("photoModal").style.display = "flex";
+    }
+
+    function closeModal(event) {
+      if (event.target.id === "photoModal") {
+        document.getElementById("photoModal").style.display = "none";
+      }
+    }
+
+    /* SISTEMA DE TRANSIÇÃO (FANTASMAS + VIRADA DE PÁGINA) */
+    function startTransition(event) {
+      var button = document.getElementById("btnOpenLetter");
+      var container = document.getElementById("flipContainer");
+      
+      clickCount++;
+
+      if (clickCount === 1) {
+        button.innerHTML = "Os selos estão se rompendo...";
+        createGhostBurst(event.pageX, event.pageY);
+        button.classList.add("shake-effect");
+        setTimeout(function() { button.classList.remove("shake-effect"); }, 300);
+      } 
+      else if (clickCount === 2) {
+        button.innerHTML = "Os espíritos estão agitados! Só mais uma vez...";
+        createGhostBurst(event.pageX, event.pageY);
+        button.classList.add("shake-effect");
+        setTimeout(function() { button.classList.remove("shake-effect"); }, 300);
+      } 
+      else if (clickCount === 3) {
+        createGhostBurst(event.pageX, event.pageY);
+        button.innerHTML = "Invocando o portal...";
+        button.disabled = true;
+        
+        container.classList.add("shake-effect");
+
+        setTimeout(function() {
+          container.classList.remove("shake-effect");
+          container.classList.add("flipped");
+          container.style.minHeight = "460px";
+          
+          setTimeout(initLoveGame, 800);
+        }, 1500);
+      }
+    }
+
+    /* MECÂNICA DO MINI JOGO */
+    function initLoveGame() {
+      const gameArea = document.getElementById("gameArea");
+      const basket = document.getElementById("gameBasket");
+      gameActive = true;
+
+      // Controle por Mouse
+      gameArea.addEventListener("mousemove", function(e) {
+        if (!gameActive) return;
+        const rect = gameArea.getBoundingClientRect();
+        let x = e.clientX - rect.left - 40; 
+        if (x < 0) x = 0;
+        if (x > rect.width - 80) x = rect.width - 80;
+        basket.style.left = x + "px";
+      });
+
+      // Controle por Toque (Mobile)
+      gameArea.addEventListener("touchmove", function(e) {
+        if (!gameActive) return;
+        const rect = gameArea.getBoundingClientRect();
+        const touch = e.touches[0];
+        let x = touch.clientX - rect.left - 40;
+        if (x < 0) x = 0;
+        if (x > rect.width - 80) x = rect.width - 80;
+        basket.style.left = x + "px";
+        e.preventDefault();
+      }, { passive: false });
+
+      // O intervalo de geração começa em 450ms e diminui conforme os pontos aumentam
+      let currentSpawnRate = Math.max(300, 450 - (score * 5));
+      elementSpawnInterval = setInterval(spawnFallingElement, currentSpawnRate);
+      gameInterval = setInterval(updateGamePhysics, 20);
+    }
+
+    function spawnFallingElement() {
+      if (!gameActive) return;
+      const gameArea = document.getElementById("gameArea");
+      const areaWidth = gameArea.clientWidth;
+      
+      // Define tipo principal do elemento baseado em uma taxa balanceada de 25% espinhos fixos
+      let isDanger = Math.random() < 0.25;
+      
+      createSingleElement(gameArea, areaWidth, isDanger);
+
+      // MECÂNICA DE PROXIMIDADE (CLUSTER): Se gerou um coração, há 45% de chance de criar um espinho colado logo ao lado
+      if (!isDanger && Math.random() < 0.45) {
+        setTimeout(function() {
+          if (!gameActive) return;
+          // Define a posição colada (entre 35 e 65 pixels para a esquerda ou direita)
+          let sideOffset = (Math.random() < 0.5 ? -1 : 1) * (Math.random() * 30 + 35);
+          let clusterX = lastSpawnX + sideOffset;
+          
+          // Garante que o item colado não saia das bordas do canvas
+          if (clusterX < 10) clusterX = 10;
+          if (clusterX > areaWidth - 40) clusterX = areaWidth - 40;
+          
+          const elDanger = document.createElement("div");
+          elDanger.classList.add("falling-game-element");
+          elDanger.innerHTML = "✦"; 
+          elDanger.style.color = "#bf2c2c"; 
+          elDanger.dataset.type = "danger";
+          elDanger.style.left = clusterX + "px";
+          elDanger.style.top = "-55px"; // Levemente acima para criar escadeamento vertical
+          
+          gameArea.appendChild(elDanger);
+        }, 120);
+      }
+    }
+
+    function createSingleElement(gameArea, areaWidth, isDanger) {
+      const el = document.createElement("div");
+      el.classList.add("falling-game-element");
+      
+      if (isDanger) {
+        el.innerHTML = "✦"; 
+        el.style.color = "#bf2c2c"; 
+        el.dataset.type = "danger";
+      } else {
+        const heartTypes = ["💜", "❤️", "🔮", "✨"];
+        el.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+        el.dataset.type = "point";
+      }
+      
+      let randomX = Math.random() * (areaWidth - 30);
+      el.style.left = randomX + "px";
+      el.style.top = "-30px";
+      
+      lastSpawnX = randomX; // Salva para o cálculo de proximidade
+      gameArea.appendChild(el);
+    }
+
+    function updateGamePhysics() {
+      if (!gameActive) return;
+      const gameArea = document.getElementById("gameArea");
+      const basket = document.getElementById("gameBasket");
+      const elements = document.getElementsByClassName("falling-game-element");
+      
+      const basketRect = basket.getBoundingClientRect();
+      const areaRect = gameArea.getBoundingClientRect();
+
+      // Ajuste de velocidade progressiva com maior impacto (multiplicador 0.16)
+      let currentSpeed = baseSpeed + (score * 0.16);
+
+      for (let i = elements.length - 1; i >= 0; i--) {
+        let el = elements[i];
+        let currentTop = parseFloat(el.style.top);
+        
+        currentTop += currentSpeed; 
+        el.style.top = currentTop + "px";
+
+        let elRect = el.getBoundingClientRect();
+
+        if (
+          elRect.bottom >= basketRect.top &&
+          elRect.top <= basketRect.bottom &&
+          elRect.right >= basketRect.left &&
+          elRect.left <= basketRect.right
+        ) {
+          const type = el.dataset.type;
+          el.remove();
+          
+          if (type === "danger") {
+            energy--;
+            document.getElementById("energyCounter").innerText = energy;
+            
+            if (energy <= 0) {
+              triggerGameDefeat();
+            }
+          } else {
+            score++;
+            document.getElementById("scoreCounter").innerText = score;
+            
+            // Atualiza dinamicamente a taxa de spawn conforme pontua (fica mais rápido)
+            clearInterval(elementSpawnInterval);
+            let dynamicRate = Math.max(300, 450 - (score * 5));
+            elementSpawnInterval = setInterval(spawnFallingElement, dynamicRate);
+
+            if (score >= targetScore) {
+              triggerGameVictory();
+            }
+          }
+          continue;
+        }
+
+        if (currentTop > areaRect.height) {
+          el.remove();
+        }
+      }
+    }
+
+    function triggerGameDefeat() {
+      gameActive = false;
+      clearInterval(gameInterval);
+      clearInterval(elementSpawnInterval);
+      clearAllFallingElements();
+      
+      document.getElementById("defeatScreen").style.display = "flex";
+    }
+
+    function triggerGameVictory() {
+      gameActive = false;
+      clearInterval(gameInterval);
+      clearInterval(elementSpawnInterval);
+      clearAllFallingElements();
+
+      document.getElementById("victoryScreen").style.display = "flex";
+      playMusic();
+
+      // Transição fluida e gótica da carta
+      setTimeout(function() {
+        var letter = document.getElementById("loveLetter");
+        letter.classList.add("fade-in-gothic"); 
+        letter.scrollIntoView({ behavior: 'smooth' });
+      }, 3500);
+    }
+
+    function restartLoveGame() {
+      score = 0;
+      energy = 5;
+      document.getElementById("scoreCounter").innerText = score;
+      document.getElementById("energyCounter").innerText = energy;
+      
+      document.getElementById("defeatScreen").style.display = "none";
+      
+      initLoveGame();
+    }
+
+    function clearAllFallingElements() {
+      const elements = document.getElementsByClassName("falling-game-element");
+      while(elements.length > 0) {
+        elements[0].remove();
+      }
+    }
+
+    /* EFEITO AUXILIAR DE FANTASMINHAS */
+    function createGhostBurst(clickX, clickY) {
+      const ghostCount = 15; 
+      for (let i = 0; i < ghostCount; i++) {
+        const ghost = document.createElement('div');
+        ghost.classList.add('ghost-burst');
+        ghost.innerHTML = '👻';
+        ghost.style.left = clickX + 'px';
+        ghost.style.top = clickY + 'px';
+        
+        const randomX = (Math.random() - 0.5) * 400; 
+        const randomY = -Math.random() * 350 - 150;  
+        
+        ghost.style.setProperty('--x', `${randomX}px`);
+        ghost.style.setProperty('--y', `${randomY}px`);
+        ghost.style.animationDuration = Math.random() * 0.7 + 0.6 + 's'; 
+        
+        document.body.appendChild(ghost);
+        setTimeout(() => { ghost.remove(); }, 1300); 
+      }
+    }
+
+    /* EFEITO DE CHUVA DE CORAÇÕES NO TOPO (HERO) */
+    function createHeart() {
+      const hero = document.getElementById('hero');
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.innerHTML = '💜'; 
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+      heart.style.opacity = Math.random() * 0.6 + 0.3;
+      heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+      
+      hero.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 5000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+
+</html>
